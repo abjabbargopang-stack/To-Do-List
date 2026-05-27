@@ -1,0 +1,90 @@
+<html>
+<head>
+  <title>To Do List</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background: #0c0c0cd7;
+      padding: 20px;
+    }
+
+    .container{
+      width: 300px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input{
+      width: 70%;
+      padding: 10px;
+    }
+
+    button{
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    li{
+      margin-top: 10px;
+      background: #eee;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 5px;
+    }
+
+    .delete{
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>To Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+
+      let input = document.getElementById("taskInput");
+      let task = input.value;
+
+      if(task === ""){
+        alert("Please enter something");
+        return;
+      }
+
+      let li = document.createElement("li");
+
+      li.innerHTML = `
+        ${task}
+        <button class="delete" onclick="deleteTask(this)">
+          Delete
+        </button>
+      `;
+
+      document.getElementById("taskList").appendChild(li);
+
+      input.value = "";
+    }
+
+    function deleteTask(button){
+      button.parentElement.remove();
+    }
+  </script>
+
+</body>
+</html>
